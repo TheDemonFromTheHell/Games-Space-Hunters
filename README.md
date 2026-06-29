@@ -1,2 +1,2 @@
 # Games-Space-Hunters
-I don't know what it is.
+I haven't enough time for it.
