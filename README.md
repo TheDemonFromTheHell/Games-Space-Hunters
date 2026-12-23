@@ -1,10 +1,13 @@
 # Games-Space-Hunters
 
-What is it? The 2d game of space studing.
+What is it? The 2d-game of space explore.
+
 Why? To automate _every rock_ in the verse!
+
 For what? **Fun**!
 
-## Hello, my little nice gamer! I see, you want to play the Space-Hunters?
+## Play
+Hello, my little nice gamer! I see, you want to play the Space-Hunters?
 ### Just follow instructions:
 
 1. Check that you have build requirements:
