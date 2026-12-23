@@ -1,0 +1,47 @@
+#include "space/orbit.h"
+
+void orbit_constants_calc(Orbit* object){
+	double a = cos((*object).rising_node_longitude);
+	double b = sin((*object).rising_node_longitude);
+	
+	double c = cos((*object).perigee_argument);
+	double d = sin((*object).perigee_argument);
+	
+	(*object).k = (*object).large_halfaxis * (a * c - b * d);
+	
+	(*object).f = (*object).large_halfaxis * (b * c + a * d);
+
+	double one_sub_exc_pow_2 = 1 - pow((*object).excentrisity, 2);
+
+	(*object).p = sqrt(one_sub_exc_pow_2);
+
+	(*object).focal_param =
+		(*object).large_halfaxis * one_sub_exc_pow_2;
+
+	(*object).middle_movement = sqrt(
+		(PH_G * (m1 + m2)) / pow((*object).large_halfaxis, 3)
+	);
+}
+
+double orbit_middle_anomaly_calc(double middle_movement, time_t t, time_t epohe){
+	return middle_movement * (t - epohe);
+}
+
+double orbit_excentisity_anomaly_calc(double excentrisity, double m){
+	double excentrisity_anomaly = m;
+	for(typeof(ORBIT_ITERATIONS) i = 0; i < ORBIT_ITERATIONS; i++){
+		excentrisity_anomaly = excentrisity * sin(excentrisity_anomaly) + m;
+	}
+	return excentrisity_anomaly;
+}
+
+spacemil_t orbit_distance_calc(spacemil_t large_halfaxis, double excentrisity, double excentrisity_anomaly){
+	return large_halfaxis * (1 - excentrisity * cos(excentrisity_anomaly));
+}
+
+double orbit_angle_speed_calc(spacemil_t focal_param, double excentrisity, double true_anomaly, spaceweight_t m1, spaceweight_t m2){
+	return
+		sqrt(PH_G * (m1 + m2) / pow(focal_param, 3)) *
+		pow(1 + excentrisity * true_anomaly, 2)
+	;
+}
