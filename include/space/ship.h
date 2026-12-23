@@ -10,4 +10,7 @@ struct Ship{
 	spaceweight_t weight;
 
 	Vector2d coordinates;
+	double angle;
+
+	bool is_on_planet; // this is not good
 };

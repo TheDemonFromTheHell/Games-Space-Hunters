@@ -1,6 +1,6 @@
 # Games-Space-Hunters
 
-What is it? The 2d-game of space explore.
+What is it? The 2d-game of space explore in pure C.
 
 Why? To automate _every rock_ in the verse!
 
@@ -50,4 +50,4 @@ Here's a couple of screenshots:
 
 * Impossible!
 
-> No I am Iron Banned...
+> No, I am Iron Banned...
