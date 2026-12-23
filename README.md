@@ -36,3 +36,18 @@ That's it!
 Here's a couple of screenshots:
 
 (we will add it later)
+
+
+# FAQ
+
+* Why it writed in C?
+
+> Because ~~randomizer~~ [he](https://github.com/mkaj256) said to use this.
+
+* How it work?
+
+> Astrophisics calcutions.
+
+* Impossible!
+
+> No I am Iron Banned...
