@@ -1,2 +1,38 @@
 # Games-Space-Hunters
-We will do it now...
+
+What is it? The 2d game of space studing.
+Why? To automate _every rock_ in the verse!
+For what? **Fun**!
+
+## Hello, my little nice gamer! I see, you want to play the Space-Hunters?
+### Just follow instructions:
+
+1. Check that you have build requirements:
+ - gcc
+ - make
+ - git
+(and libs)
+
+2. Build:
+```bash
+git clone https://github.com/TheDemonFromTheHell/Games-Space-Hunters.git
+mkdir build
+make -j$(nproc)
+```
+
+3. Just run:
+```bash
+cd build
+./Space-Hunters
+```
+That's it!
+
+## Screenshots
+
+Here's a couple of screenshots:
+
+(we will add it later)
+
+## Hardware requirements
+
+(we will add it later)
