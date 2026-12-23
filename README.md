@@ -14,6 +14,7 @@ Hello, my little nice gamer! I see, you want to play the Space-Hunters?
  - gcc
  - make
  - git
+
 (and libs)
 
 2. Build:
@@ -33,9 +34,5 @@ That's it!
 ## Screenshots
 
 Here's a couple of screenshots:
-
-(we will add it later)
-
-## Hardware requirements
 
 (we will add it later)
