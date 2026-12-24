@@ -4,15 +4,7 @@
 #include "constants.h"
 
 struct Star{
-	char name[NAME_LENGHT];
-
+	SpaceBody body;
 	spaceradius_t radius;
-	spaceweight_t weight;
-
 	spacebright_t brightness;
-
-	double axis_angle;
-	double angle_speed;
-
-	double current_angle;
 };

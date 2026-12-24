@@ -1,6 +1,6 @@
 # Games-Space-Hunters
 
-What is it? The 2d-game of space explore in pure C.
+What is it? The 2d-game of space explore in pure **C**.
 
 Why? To automate _every rock_ in the verse!
 
@@ -46,7 +46,7 @@ Here's a couple of screenshots:
 
 * How it work?
 
-> Astrophisics calcutions.
+> Astrophisics calcutions, chemistry magic and pure ~~madness~~ **C**.
 
 * Impossible!
 

@@ -1,6 +1,6 @@
 #include "space/planet.h"
 
-void planet_true_anomaly_update(Planet* planet, spaceweight_t star_m){
+void planet_true_anomaly_update(Planet* planet){
 	(*planet).true_anomaly += (*planet).angle_speed;
 
 	// normalize
@@ -14,7 +14,7 @@ void planet_true_anomaly_update(Planet* planet, spaceweight_t star_m){
 		(*planet).orbit.focal_param,
 		(*planet).orbit.excentrisity,
 		(*planet).true_anomaly,
-		(*planet).weight, star_m
+		(*planet).body.weight, (*(*planet).orbit.centrebody).weight
 	);
 }
 
@@ -33,11 +33,15 @@ void planet_coordinations_update(Planet* planet, time_t t){
 		(*planet).orbit.p * sin(excentrisity_anomaly)
 	};
 	
-	(*planet).coordinates = {
+	(*planet).body.coordinates = {
 		(*planet).orbit.k * m.x - (*planet).orbit.f * m.y,
 		(*planet).orbit.f * m.x + (*planet).orbit.k * m.y
 	};
 	if((*planet).orbit.direction)
-		(*planet).coordinates =
-			v2d_mul((*planet).coordinates, -1);
+		(*planet).body.coordinates =
+			v2d_mul((*planet).body.coordinates, -1);
+	(*planet).body.coordinates = v2d_add(
+		(*planet).body.coordinates,
+		(*(*planet).orbit.centrebody).coordinates
+	);
 }

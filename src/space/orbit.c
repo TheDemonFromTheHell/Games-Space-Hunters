@@ -1,6 +1,6 @@
 #include "space/orbit.h"
 
-void orbit_constants_calc(Orbit* object){
+void orbit_constants_calc(Orbit* object, spaceweight_t m){
 	double a = cos((*object).rising_node_longitude);
 	double b = sin((*object).rising_node_longitude);
 	
@@ -19,7 +19,7 @@ void orbit_constants_calc(Orbit* object){
 		(*object).large_halfaxis * one_sub_exc_pow_2;
 
 	(*object).middle_movement = sqrt(
-		(PH_G * (m1 + m2)) / pow((*object).large_halfaxis, 3)
+		(PH_G * (m + (*(*object).centrebody).weight) / pow((*object).large_halfaxis, 3)
 	);
 }
 

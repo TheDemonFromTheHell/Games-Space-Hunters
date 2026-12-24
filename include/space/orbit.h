@@ -1,8 +1,7 @@
 #pragma once
 
 #include <math.h>
-#include "..types.h"
-#include "constants.h"
+#include "space_body.h"
 
 struct Orbit{
 	double rising_node_longitude;
@@ -11,6 +10,8 @@ struct Orbit{
 	double excentisity;
 
 	bool direction;
+
+	Spacebody* centrebody;
 
 	// calculating constants:
 	
@@ -24,7 +25,7 @@ struct Orbit{
 };
 
 
-void orbit_constants_calc(Orbit* object, spaceweight_t m1, spaceweight_t m2);
+void orbit_constants_calc(Orbit* object, spaceweight_t m);
 
 double orbit_middle_anomaly_calc(double middle_movement, time_t t, time_t epohe);
 
