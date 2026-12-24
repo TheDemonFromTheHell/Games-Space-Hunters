@@ -2,6 +2,6 @@
 
 #include "space_body.h"
 
-struct Comet{
+typedef struct{
 	SpaceBody body;
-};
+} Comet;

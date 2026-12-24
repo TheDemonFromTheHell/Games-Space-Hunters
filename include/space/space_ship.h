@@ -2,7 +2,7 @@
 
 #include "space_body.h"
 
-struct Ship{
+typedef struct{
 	uint32_t id; // id in the System(rudiment?)
 	SpaceBody body;
-};
+} SpaceShip;

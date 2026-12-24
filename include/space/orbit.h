@@ -3,7 +3,7 @@
 #include <math.h>
 #include "space_body.h"
 
-struct Orbit{
+typedef struct{
 	double rising_node_longitude;
 	double perigee_argument;
 	spacemil_t large_halfaxis;
@@ -22,7 +22,7 @@ struct Orbit{
 	spacemil_t focal_param;
 
 	double middle_movement;
-};
+} Orbit;
 
 
 void orbit_constants_calc(Orbit* object, spaceweight_t m);

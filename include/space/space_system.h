@@ -5,7 +5,7 @@
 #include "asteroid_belt.h"
 #include "comet.h"
 
-struct SpaceSystem{
+typedef struct{
 	char name[NAME_LENGHT];
 	Star star;
-};
+} SpaceSystem;

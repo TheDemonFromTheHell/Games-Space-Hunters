@@ -5,10 +5,10 @@
 
 // float
 
-struct Vector2f{
+typedef struct{
 	float x;
 	float y;
-};
+} Vector2f;
 
 struct Vector2f v2f_add(Vector2f a, Vector2f b);
 
@@ -22,10 +22,10 @@ struct Vector2f v2f_rotate(Vector2f a, float angle);
 
 // double
 
-struct Vector2d{
+typedef struct{
 	double x;
 	double y;
-}
+} Vector2d;
 
 struct Vector2d v2d_add(Vector2d a, Vector2d b);
 

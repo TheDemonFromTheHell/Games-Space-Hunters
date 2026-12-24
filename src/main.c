@@ -1,9 +1,10 @@
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_mixer.h>
 #include <stdio.h>
 
 int main(){
-	if(SDL_Init(SDL_INIT_VIDEO)){
-		printf("Graphics init error\n");
+	if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_MUSIC)){
+		printf("Graphics or music init error\n");
 		return 1;
 	}
 	

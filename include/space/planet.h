@@ -3,7 +3,7 @@
 #include "../land/world.h"
 #include "orbit.h"
 
-struct Planet{
+typedef struct{
 	Orbit orbit; double true_anomaly; double epohe;
 	double angle_speed;
 	
@@ -13,7 +13,7 @@ struct Planet{
 	SpaceBody body;
 
 	World world;
-};
+} Planet;
 
 void planet_true_anomaly_update(Planet* planet);
 

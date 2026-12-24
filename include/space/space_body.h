@@ -4,7 +4,7 @@
 #include "../types.h"
 #include "constants.h"
 
-struct SpaceBody{
+typedef struct{
 	char name[NAME_LENGHT];
 
 	spaceweight_t weight;
@@ -12,6 +12,6 @@ struct SpaceBody{
 	Vector2d coordinates;
 	double angle;
 
-	Vector2d forse;
+	Vector2d force;
 	double angle_speed; // or angle_moment
-};
+} SpaceBody;

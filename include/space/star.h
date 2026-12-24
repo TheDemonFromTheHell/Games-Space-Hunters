@@ -3,8 +3,8 @@
 #include "../types.h"
 #include "constants.h"
 
-struct Star{
+typedef struct{
 	SpaceBody body;
 	spaceradius_t radius;
 	spacebright_t brightness;
-};
+} Star;
