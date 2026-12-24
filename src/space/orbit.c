@@ -1,25 +1,25 @@
 #include "space/orbit.h"
 
-void orbit_constants_calc(Orbit* object, spaceweight_t m){
-	double a = cos((*object).rising_node_longitude);
-	double b = sin((*object).rising_node_longitude);
+void orbit_constants_calc(Orbit* orbit, spaceweight_t m){
+	double a = cos(orbit->rising_node_longitude);
+	double b = sin(orbit->rising_node_longitude);
 	
-	double c = cos((*object).perigee_argument);
-	double d = sin((*object).perigee_argument);
+	double c = cos(orbit->perigee_argument);
+	double d = sin(orbit->perigee_argument);
 	
-	(*object).k = (*object).large_halfaxis * (a * c - b * d);
+	orbit->k = orbit->large_halfaxis * (a * c - b * d);
 	
-	(*object).f = (*object).large_halfaxis * (b * c + a * d);
+	orbit->f = orbit->large_halfaxis * (b * c + a * d);
 
-	double one_sub_exc_pow_2 = 1 - pow((*object).excentrisity, 2);
+	double one_sub_exc_pow_2 = 1 - pow(orbit->excentrisity, 2);
 
-	(*object).p = sqrt(one_sub_exc_pow_2);
+	orbit->p = sqrt(one_sub_exc_pow_2);
 
-	(*object).focal_param =
-		(*object).large_halfaxis * one_sub_exc_pow_2;
+	orbit->focal_param =
+		orbit->large_halfaxis * one_sub_exc_pow_2;
 
-	(*object).middle_movement = sqrt(
-		(PH_G * (m + (*(*object).centrebody).weight) / pow((*object).large_halfaxis, 3)
+	orbit->middle_movement = sqrt(
+		(PH_G * (m + (*orbit->centrebody).weight) / pow(orbit->large_halfaxis, 3)
 	);
 }
 

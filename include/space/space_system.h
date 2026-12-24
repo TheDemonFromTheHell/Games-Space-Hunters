@@ -6,6 +6,6 @@
 #include "comet.h"
 
 typedef struct{
-	char name[NAME_LENGHT];
+	char name[NAME_LENGTH];
 	Star star;
 } SpaceSystem;

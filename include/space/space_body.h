@@ -5,7 +5,7 @@
 #include "constants.h"
 
 typedef struct{
-	char name[NAME_LENGHT];
+	char name[NAME_LENGTH];
 
 	spaceweight_t weight;
 

@@ -25,7 +25,7 @@ typedef struct{
 } Orbit;
 
 
-void orbit_constants_calc(Orbit* object, spaceweight_t m);
+void orbit_constants_calc(Orbit* orbit, spaceweight_t m);
 
 double orbit_middle_anomaly_calc(double middle_movement, time_t t, time_t epohe);
 

@@ -1,4 +1,4 @@
-#Pragma once
+#pragma once
 
 #include "../types.h"
 
