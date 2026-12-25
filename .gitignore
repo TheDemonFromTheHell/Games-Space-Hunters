@@ -2,6 +2,6 @@ local/*
 
 src/*.o
 
-build/*
+build
 
 .ssh
