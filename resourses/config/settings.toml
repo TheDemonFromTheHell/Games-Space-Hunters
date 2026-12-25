@@ -1,0 +1,19 @@
+[video]
+	[fps]
+		max = 120
+
+[music]
+	master = 100.0
+	music = 100.0
+	effects = 100.0
+
+[control]
+	[movement]
+		up = w
+		down = s
+		left = a
+		right = d
+
+[save]
+	[autosave]
+		interval = 4 # minutes

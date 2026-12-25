@@ -7,8 +7,9 @@ typedef struct{
 	char name[CASSETTE_NAME_LENGTH];
 	
 	char* file;
-
 	Mix_Music* music;
+
+	
 } MusicCassette;
 
 

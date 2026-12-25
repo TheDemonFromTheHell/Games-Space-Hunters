@@ -33,7 +33,7 @@ void planet_coordinations_update(Planet* planet, time_t t){
 		planet->orbit.p * sin(excentrisity_anomaly)
 	};
 	
-	planet->body.coordinates = {
+	planet->body.coordinates = (struct Vector2d){
 		planet->orbit.k * m.x - planet->orbit.f * m.y,
 		planet->orbit.f * m.x + planet->orbit.k * m.y
 	};
