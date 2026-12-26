@@ -16,4 +16,5 @@
 
 [save]
 	[autosave]
+		enable = true
 		interval = 4 # minutes

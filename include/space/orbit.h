@@ -1,6 +1,7 @@
 #pragma once
 
 #include <math.h>
+#include "constants.h"
 #include "space_body.h"
 
 typedef struct{

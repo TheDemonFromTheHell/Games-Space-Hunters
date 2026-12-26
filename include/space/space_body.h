@@ -2,10 +2,9 @@
 
 #include "../vector.h"
 #include "../types.h"
-#include "constants.h"
 
 typedef struct{
-	char name[NAME_LENGTH];
+	char* name;
 
 	spaceweight_t weight;
 

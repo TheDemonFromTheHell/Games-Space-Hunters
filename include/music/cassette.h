@@ -4,7 +4,7 @@
 #include "constants.h"
 
 typedef struct{
-	char name[CASSETTE_NAME_LENGTH];
+	char* name;
 	
 	char* file;
 	Mix_Music* music;
