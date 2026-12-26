@@ -37,9 +37,7 @@ void planet_coordinations_update(Planet* planet, time_t t){
 		planet->orbit.k * m.x - planet->orbit.f * m.y,
 		planet->orbit.f * m.x + planet->orbit.k * m.y
 	};
-	if(planet->orbit.direction)
-		planet->body.coordinates =
-			v2d_mul(planet->body.coordinates, -1);
+	
 	planet->body.coordinates = v2d_add(
 		planet->body.coordinates,
 		planet->orbit.centrebody->coordinates

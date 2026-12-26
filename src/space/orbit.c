@@ -60,3 +60,21 @@ double orbit_angle_speed_calc(spacemil_t focal_param, double excentrisity, doubl
 		pow(1 + excentrisity * true_anomaly, 2)
 	;
 }
+
+spacemil_t orbit_form_x(Orbit* orbit, double t){
+	spacemil_t h = orbit->centrebody->x -
+		orbit->large_halfaxis * orbit->excentrisity * cos(orbit->perigee_argument);
+	return h + orbit->large_halfaxis * (
+		cos(t) * cos(orbit->perigee_argument) -
+		orbit->p * sin(t) * sin(orbit->perigee_argument)
+	);
+}
+
+spacemil_t orbit_form_y(Orbit* orbit, double t){
+	spacemil_t k = orbit->centrebody->y -
+		orbit->large_halfaxis * orbit->excentrisity * sin(orbit->perigee_argument);
+	return k + orbit->large_halfaxis * (
+		cos(t) * sin(orbit->perigee_argument) +
+		orbit->p * sin(t) * cos(orbit->perigee_argument)
+	);
+}

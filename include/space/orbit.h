@@ -10,8 +10,6 @@ typedef struct{
 	spacemil_t large_halfaxis;
 	double excentisity;
 
-	bool direction;
-
 	Spacebody* centrebody;
 
 	// calculating constants:
@@ -38,3 +36,7 @@ double orbit_excentrisity_anomaly_newton_calc(double excentrisity, double m);
 spacemil_t orbit_distance_calc(spacemil_t large_halfaxis, double excentrisity, double excentrisity_anomaly);
 
 double orbit_angle_speed_calc(spacemil_t focal_param, double excentrisity, double true_anomaly, spaceweight_t m1, spaceweight_t m2);
+
+spacemil_t orbit_form_x(Orbit* orbit, double t);
+
+spacemil_t orbit_form_y(Orbit* orbit, double t);
