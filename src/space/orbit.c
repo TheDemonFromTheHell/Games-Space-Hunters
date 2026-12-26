@@ -1,5 +1,11 @@
 #include "space/orbit.h"
 
+int8_t sign(double v){
+	if(v > 0) return 1;
+	if(v < 0) return -1;
+	return 0;
+}
+
 void orbit_constants_calc(Orbit* orbit, spaceweight_t m){
 	double a = cos(orbit->rising_node_longitude);
 	double b = sin(orbit->rising_node_longitude);
@@ -31,6 +37,15 @@ double orbit_excentisity_anomaly_calc(double excentrisity, double m){
 	double excentrisity_anomaly = m;
 	for(typeof(ORBIT_ITERATIONS) i = 0; i < ORBIT_ITERATIONS; i++){
 		excentrisity_anomaly = excentrisity * sin(excentrisity_anomaly) + m;
+	}
+	return excentrisity_anomaly;
+}
+
+double orbit_excentrisity_anomaly_newton_calc(double excentrisity, double m){
+	double excentrisity_anomaly = m + ORBIT_DENBY * excentrisity * sign(sin(m));
+	for(typeof(ORBIT_ITERATIONS) i = 0; i < ORBIT_INTERATIONS; i++){
+		excentrisity_anomaly =
+			excentrisity_anomaly - (excentrisity_anomaly - excentrisity * sin(excentrisity_anomaly) - m) / (1 - excentrisity * cos(excentrisity_anomaly));
 	}
 	return excentrisity_anomaly;
 }

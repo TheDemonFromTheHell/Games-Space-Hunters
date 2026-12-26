@@ -25,12 +25,15 @@ typedef struct{
 	double middle_movement;
 } Orbit;
 
+int8_t sign(double v);
 
 void orbit_constants_calc(Orbit* orbit, spaceweight_t m);
 
 double orbit_middle_anomaly_calc(double middle_movement, time_t t, time_t epohe);
 
 double orbit_excentrisity_anomaly_calc(double excentrisity, double m);
+
+double orbit_excentrisity_anomaly_newton_calc(double excentrisity, double m);
 
 spacemil_t orbit_distance_calc(spacemil_t large_halfaxis, double excentrisity, double excentrisity_anomaly);
 
