@@ -8,9 +8,9 @@ typedef struct{
 	double rising_node_longitude;
 	double perigee_argument;
 	spacemil_t large_halfaxis;
-	double excentisity;
+	double excentrisity;
 
-	Spacebody* centrebody;
+	SpaceBody* centrebody;
 
 	// calculating constants:
 	

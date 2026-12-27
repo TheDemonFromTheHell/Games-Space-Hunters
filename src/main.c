@@ -1,12 +1,28 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>
 #include <stdio.h>
-#include <stdbool.h>
+#include "space/orbit.h"
 
-#define WINDOW_WIDTH 800
-#define WINDOW_HEIGHT 600
+#define WINDOW_WIDTH 1920
+#define WINDOW_HEIGHT 1080
 
 int main(){
+	Vector2d c = {500, 300};
+	SpaceBody body;
+	body.weight = 100;
+	body.coordinates = c;
+	body.angle = 0;
+	body.name = "STAR";
+
+
+	Orbit orbit; orbit.rising_node_longitude = 0;
+	orbit.perigee_argument = 0; orbit.large_halfaxis = 200;
+	orbit.excentrisity = 0.75; orbit.centrebody = &body;
+
+	orbit_constants_calc(&orbit, 50);
+
+	
+
 	if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)){
 		printf("Graphics or audio init error\n");
 		return 1;
@@ -47,8 +63,19 @@ int main(){
 		while(SDL_PollEvent(&event)){
 			if(event.type == SDL_QUIT) run = false;
 		}
-
+		
+		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
 		SDL_RenderClear(renderer);
+
+		SDL_SetRenderDrawColor(renderer, 128, 128, 128, 255);
+
+		for(double t = 0; t < 2 * M_PI; t += ORBIT_STEP){
+			SDL_RenderDrawPoint(renderer,
+				1 * orbit_form_x(&orbit, t),
+				1 * orbit_form_y(&orbit, t)
+			);
+		}
+
 		SDL_RenderPresent(renderer);
 	}
 

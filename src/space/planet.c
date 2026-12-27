@@ -4,10 +4,10 @@ void planet_true_anomaly_update(Planet* planet){
 	planet->true_anomaly += planet->angle_speed;
 
 	// normalize
-	if(planet->true_anomaly > M_2_PI)
-		planet->true_anomaly -= M_2_PI;
+	if(planet->true_anomaly > 2 * M_PI)
+		planet->true_anomaly -= 2 * M_PI;
 	if(planet->true_anomaly < 0)
-		planet->true_anomaly += M_2_PI;
+		planet->true_anomaly += 2 * M_PI;
 
 	// angle speed update
 	planet->angle_speed = orbit_angle_speed_calc(

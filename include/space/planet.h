@@ -17,4 +17,5 @@ typedef struct{
 
 void planet_true_anomaly_update(Planet* planet);
 
+// this for map!!! don't forget mul this to large_halfaxis for space!!!
 void planet_coordinations_update(Planet* planet, time_t t);

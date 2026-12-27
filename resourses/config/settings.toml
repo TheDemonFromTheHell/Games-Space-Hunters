@@ -1,4 +1,10 @@
 [video]
+	[orbit]
+		step = 0.01
+	[display]
+		[resolution]
+			x = 1920
+			y = 1080
 	[fps]
 		max = 120
 

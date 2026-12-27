@@ -8,17 +8,12 @@
 // space
 
 // distance
-typedef / spacemil_t;
-typedef / spaceradius_t;
+typedef double spacemil_t;
+typedef double spaceradius_t;
 
 // weight
-typedef / spaceweight_t;
-
-
-// time
-typedef / yeartime_t;
-typedef / daytime_t;
+typedef double spaceweight_t;
 
 // bright
 
-typedef / spacebright_t;
+typedef double spacebright_t;
