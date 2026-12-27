@@ -1,7 +1,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>
 #include <stdio.h>
-#include "space/orbit.h"
+#include "space/planet.h"
 
 #define WINDOW_WIDTH 1920
 #define WINDOW_HEIGHT 1080
@@ -9,7 +9,7 @@
 int main(){
 	Vector2d c = {500, 300};
 	SpaceBody body;
-	body.weight = 100;
+	body.weight = 200;
 	body.coordinates = c;
 	body.angle = 0;
 	body.name = "STAR";
@@ -20,7 +20,13 @@ int main(){
 	orbit.excentrisity = 0.75; orbit.centrebody = &body;
 
 	orbit_constants_calc(&orbit, 50);
+	
+	SpaceBody planet_body; planet_body.weight = 50;
+	planet_body.name = "PLANET";
 
+	Planet planet; planet.body = planet_body;
+	planet.epohe = 0;
+	planet.orbit = orbit;
 	
 
 	if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)){
@@ -59,6 +65,16 @@ int main(){
 
 	bool run = true;
 
+	SDL_Rect star_rect = (struct SDL_Rect){
+		body.coordinates.x - 25 / 2, body.coordinates.y - 25 / 2,
+		25, 25
+	};
+
+	SDL_Rect planet_rect = (struct SDL_Rect){
+		0, 0,
+		20, 20
+	};
+
 	while(run){
 		while(SDL_PollEvent(&event)){
 			if(event.type == SDL_QUIT) run = false;
@@ -76,7 +92,25 @@ int main(){
 			);
 		}
 
+		SDL_SetRenderDrawColor(renderer, 128, 25, 25, 255);
+
+		SDL_RenderFillRect(renderer, &star_rect);
+		
+		SDL_SetRenderDrawColor(renderer, 25, 25, 128, 255);
+
+		planet_coordinations_update(&planet, clock());
+		planet_rect.x = planet.body.coordinates.x - 10;
+		planet_rect.y = planet.body.coordinates.y - 10;
+
+		SDL_RenderFillRect(renderer, &planet_rect);
+
 		SDL_RenderPresent(renderer);
+		
+		/*
+		printf("%f", planet.body.coordinates.x);
+		printf("%f:", planet.body.coordinates.y);
+		printf("\n");
+		*/
 	}
 
 	SDL_DestroyRenderer(renderer);

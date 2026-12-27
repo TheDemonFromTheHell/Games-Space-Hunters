@@ -33,7 +33,7 @@ double orbit_middle_anomaly_calc(double middle_movement, time_t t, time_t epohe)
 	return middle_movement * (t - epohe);
 }
 
-double orbit_excentisity_anomaly_calc(double excentrisity, double m){
+double orbit_excentrisity_anomaly_calc(double excentrisity, double m){
 	double excentrisity_anomaly = m;
 	for(uint8_t i = 0; i < ORBIT_ITERATIONS; i++){
 		excentrisity_anomaly = excentrisity * sin(excentrisity_anomaly) + m;

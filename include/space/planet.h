@@ -7,9 +7,7 @@ typedef struct{
 	Orbit orbit; double true_anomaly; double epohe;
 	double angle_speed;
 	
-	spaceraduis_t radius;
-	spaceweight_t weight;
-	
+	spaceradius_t radius;
 	SpaceBody body;
 
 	World world;
