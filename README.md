@@ -8,6 +8,11 @@ For what? **Fun**!
 
 ## Play
 Hello, my little nice gamer! I see, you want to play the Space-Hunters?
+There are two ~~chairs~~ ways:
+
+- [Download release](https://github.com/TheDemonFromTheHell/Games-Space-Hunters/releases)
+- [Build from sourse](https://github.com/TheDemonFromTheHell/Games-Space-Hunters#just-follow-instructions)
+
 ### Just follow instructions:
 
 1. Check that you have build requirements:
