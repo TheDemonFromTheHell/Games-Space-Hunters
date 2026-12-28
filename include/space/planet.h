@@ -16,3 +16,5 @@ typedef struct{
 void planet_true_anomaly_update(Planet* planet);
 
 void planet_coordinations_update(Planet* planet, time_t t);
+
+void planet_coordinations_angle_update(Planet* planet);

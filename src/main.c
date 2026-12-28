@@ -9,7 +9,7 @@
 int main(){
 	Vector2d c = {500, 300};
 	SpaceBody body;
-	body.weight = 10;
+	body.weight = 100000;
 	body.coordinates = c;
 	body.angle = 0;
 	body.name = "STAR";
@@ -18,16 +18,19 @@ int main(){
 	Orbit orbit; orbit.rising_node_longitude = 0;
 	orbit.perigee_argument = 0; orbit.large_halfaxis = 200;
 	orbit.excentrisity = 0.75; orbit.centrebody = &body;
-
-	orbit_constants_calc(&orbit, 50);
 	
 	SpaceBody planet_body; planet_body.weight = 50;
-	planet_body.name = "PLANET";
+	planet_body.name = "THE_BEST";
 
 	Planet planet; planet.body = planet_body;
-	planet.epohe = 0;
-	planet.orbit = orbit;
+	planet.true_anomaly = 0;
 	
+	orbit_constants_calc(&orbit, planet.body.weight);
+
+	planet.orbit = orbit;
+
+	planet_coordinations_angle_update(&planet);
+
 
 	if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)){
 		printf("Graphics or audio init error\n");
@@ -74,7 +77,7 @@ int main(){
 		0, 0,
 		20, 20
 	};
-
+	time_t t = clock(); //printf("%li", CLOCKS_PER_SEC);
 	while(run){
 		while(SDL_PollEvent(&event)){
 			if(event.type == SDL_QUIT) run = false;
@@ -98,10 +101,11 @@ int main(){
 		
 		SDL_SetRenderDrawColor(renderer, 25, 25, 128, 255);
 
-		planet_coordinations_update(
-			&planet,
-			time(NULL) % (time_t)(200 * M_PI)
-		);
+		if(t != clock()){
+			planet_coordinations_angle_update(&planet);
+			planet_true_anomaly_update(&planet);
+			t = clock();
+		}
 
 		planet_rect.x = planet.body.coordinates.x - 10;
 		planet_rect.y = planet.body.coordinates.y - 10;
@@ -110,11 +114,8 @@ int main(){
 
 		SDL_RenderPresent(renderer);
 		
-		/*
-		printf("%d", planet.body.coordinates.x);
-		printf("%d:", planet.body.coordinates.y);
-		printf("\n");
-		*/
+		//printf("%f", planet.true_anomaly);
+		//printf("\n");
 	}
 
 	SDL_DestroyRenderer(renderer);

@@ -15,8 +15,12 @@ void orbit_constants_calc(Orbit* orbit, spaceweight_t m){
 
 	orbit->p = sqrt(one_sub_exc_pow_2);
 
-	orbit->focal_param =
-		orbit->large_halfaxis * one_sub_exc_pow_2;
+	double mu = PH_G * (m + orbit->centrebody->weight);
+	double focal_param = orbit->large_halfaxis * one_sub_exc_pow_2;
+	
+	for(uint8_t i = 0; i < 3; i++){
+		mu /= focal_param;
+	} orbit->angle_speed_c = sqrt(mu);
 
 	orbit->middle_movement = sqrt(
 		(PH_G * (m + orbit->centrebody->weight) / pow(orbit->large_halfaxis, 3)
@@ -65,11 +69,8 @@ spacemil_t orbit_distance_calc(spacemil_t large_halfaxis, double excentrisity, d
 	return large_halfaxis * (1 - excentrisity * cos(excentrisity_anomaly));
 }
 
-double orbit_angle_speed_calc(spacemil_t focal_param, double excentrisity, double true_anomaly, spaceweight_t m1, spaceweight_t m2){
-	return
-		sqrt(PH_G * (m1 + m2) / pow(focal_param, 3)) *
-		pow(1 + excentrisity * true_anomaly, 2)
-	;
+double orbit_angle_speed_calc(double angle_speed_c, double excentrisity, double true_anomaly){
+	return angle_speed_c * pow(1 + excentrisity * cos(true_anomaly), 2);
 }
 
 spacemil_t orbit_form_x(Orbit* orbit, double t){

@@ -20,7 +20,7 @@ typedef struct{
 	time_t period;
 
 	spacemil_t p;
-	spacemil_t focal_param;
+	double angle_speed_c;
 
 	double middle_movement;
 } Orbit;
@@ -41,7 +41,7 @@ double orbit_excentrisity_anomaly_newton_calc(double excentrisity, double m);
 
 spacemil_t orbit_distance_calc(spacemil_t large_halfaxis, double excentrisity, double excentrisity_anomaly);
 
-double orbit_angle_speed_calc(spacemil_t focal_param, double excentrisity, double true_anomaly, spaceweight_t m1, spaceweight_t m2);
+double orbit_angle_speed_calc(double angle_speed_c, double excentrisity, double true_anomaly);
 
 spacemil_t orbit_form_x(Orbit* orbit, double t);
 

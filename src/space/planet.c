@@ -11,11 +11,10 @@ void planet_true_anomaly_update(Planet* planet){
 
 	// angle speed update
 	planet->angle_speed = orbit_angle_speed_calc(
-		planet->orbit.focal_param,
+		planet->orbit.angle_speed_c,
 		planet->orbit.excentrisity,
-		planet->true_anomaly,
-		planet->body.weight, planet->orbit.centrebody->weight
-	);
+		planet->true_anomaly
+	) / CLOCKS_PER_SEC;
 }
 
 void planet_coordinations_update(Planet* planet, time_t t){
@@ -38,6 +37,33 @@ void planet_coordinations_update(Planet* planet, time_t t){
 		planet->orbit.f * m.x + planet->orbit.k * m.y
 	};
 	
+	planet->body.coordinates = v2d_add(
+		planet->body.coordinates,
+		planet->orbit.centrebody->coordinates
+	);
+}
+
+void planet_coordinations_angle_update(Planet* planet){
+	double cos_ex_an =
+		(1 - (1 - pow(planet->orbit.excentrisity, 2)) /
+		(1 + planet->orbit.excentrisity *
+		cos(planet->true_anomaly))) / planet->orbit.excentrisity
+	;
+
+	int8_t w;
+	if(planet->true_anomaly <= M_PI) w = 1;
+	else w = -1;
+
+	Vector2d m = (Vector2d){
+		cos_ex_an - planet->orbit.excentrisity,
+		w * (planet->orbit.p * sin(acos(cos_ex_an)))
+	};
+	
+	planet->body.coordinates = (Vector2d){
+		planet->orbit.k * m.x - planet->orbit.f * m.y,
+		planet->orbit.f * m.x + planet->orbit.k * m.y
+	};
+
 	planet->body.coordinates = v2d_add(
 		planet->body.coordinates,
 		planet->orbit.centrebody->coordinates
