@@ -51,3 +51,6 @@ Here's a couple of screenshots:
 * Impossible!
 
 > No, I am Iron Banned...
+
+# Thanks
+[This](https://github.com/TheDemonFromTheHell/Games-Space-Hunters/blob/main/THANKS.md)
