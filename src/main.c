@@ -9,7 +9,7 @@
 int main(){
 	Vector2d c = {500, 300};
 	SpaceBody body;
-	body.weight = 200;
+	body.weight = 10;
 	body.coordinates = c;
 	body.angle = 0;
 	body.name = "STAR";
@@ -98,7 +98,11 @@ int main(){
 		
 		SDL_SetRenderDrawColor(renderer, 25, 25, 128, 255);
 
-		planet_coordinations_update(&planet, clock());
+		planet_coordinations_update(
+			&planet,
+			time(NULL) % (time_t)(200 * M_PI)
+		);
+
 		planet_rect.x = planet.body.coordinates.x - 10;
 		planet_rect.y = planet.body.coordinates.y - 10;
 
@@ -107,8 +111,8 @@ int main(){
 		SDL_RenderPresent(renderer);
 		
 		/*
-		printf("%f", planet.body.coordinates.x);
-		printf("%f:", planet.body.coordinates.y);
+		printf("%d", planet.body.coordinates.x);
+		printf("%d:", planet.body.coordinates.y);
 		printf("\n");
 		*/
 	}

@@ -2,7 +2,7 @@
 
 #include "../types.h"
 
-#define PH_G 0.0004
+#define PH_G 600
 
 #define ORBIT_DENBY 0.85
 #define ORBIT_ITERATIONS 32

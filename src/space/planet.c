@@ -20,7 +20,7 @@ void planet_true_anomaly_update(Planet* planet){
 
 void planet_coordinations_update(Planet* planet, time_t t){
 	double excentrisity_anomaly =
-		orbit_excentrisity_anomaly_calc(
+		orbit_excentrisity_anomaly_newton_calc(
 			planet->orbit.excentrisity,
 				orbit_middle_anomaly_calc(
 					planet->orbit.middle_movement,

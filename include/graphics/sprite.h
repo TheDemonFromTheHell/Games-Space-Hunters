@@ -3,6 +3,6 @@
 #include <SDL2/SDL.h>
 
 typedef struct{
-	char* file;
-
+	SDL_Rect rect;
+	
 } SingleSprite;

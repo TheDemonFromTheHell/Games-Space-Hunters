@@ -1,11 +1,5 @@
 #include "space/orbit.h"
 
-int8_t sign(double v){
-	if(v > 0) return 1;
-	if(v < 0) return -1;
-	return 0;
-}
-
 void orbit_constants_calc(Orbit* orbit, spaceweight_t m){
 	double a = cos(orbit->rising_node_longitude);
 	double b = sin(orbit->rising_node_longitude);
@@ -25,8 +19,25 @@ void orbit_constants_calc(Orbit* orbit, spaceweight_t m){
 		orbit->large_halfaxis * one_sub_exc_pow_2;
 
 	orbit->middle_movement = sqrt(
-		(PH_G * (m + (*orbit->centrebody).weight) / pow(orbit->large_halfaxis, 3)
+		(PH_G * (m + orbit->centrebody->weight) / pow(orbit->large_halfaxis, 3)
 	));
+
+	orbit->period = (2 * M_PI) / orbit->middle_movement;
+}
+
+int8_t sign(double v){
+	if(v > 0) return 1;
+	if(v < 0) return -1;
+	return 0;
+}
+
+double dmod(double a, double b){
+	while(a >= b) a -= b;
+	return a;
+}
+
+double orbit_middle_anomaly_norm(double middle_anomaly){
+	return dmod((middle_anomaly + M_PI), (2 * M_PI)) - M_PI;
 }
 
 double orbit_middle_anomaly_calc(double middle_movement, time_t t, time_t epohe){

@@ -1,0 +1,26 @@
+# This atlas contains static images of structures for use in reference materials, etc.
+
+# gas
+[gas_burner]
+	row = 0
+	collumn = 0
+[liquefier]
+	row = 1
+	collumn = 0
+
+# liquid
+[mixer]
+	row = 0
+	collumn = 1
+[solvent]
+	row = 1
+	collumn = 1
+[evaporator]
+	row = 2
+	collumn = 1
+
+# other
+[electrolyzer]
+	row = 0
+	collumn = 2
+

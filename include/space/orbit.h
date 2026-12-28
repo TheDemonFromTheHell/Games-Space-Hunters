@@ -17,6 +17,8 @@ typedef struct{
 	double k;
 	double f;
 	
+	time_t period;
+
 	spacemil_t p;
 	spacemil_t focal_param;
 
@@ -24,6 +26,10 @@ typedef struct{
 } Orbit;
 
 int8_t sign(double v);
+
+double dmod(double a, double b);
+
+double orbit_middle_anomaly_norm(double middle_anomaly);
 
 void orbit_constants_calc(Orbit* orbit, spaceweight_t m);
 
