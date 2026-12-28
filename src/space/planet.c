@@ -1,7 +1,9 @@
 #include "space/planet.h"
 
 void planet_true_anomaly_update(Planet* planet){
-	planet->true_anomaly += planet->angle_speed;
+	if(planet->orbit.direction){
+		planet->true_anomaly -= planet->angle_speed;
+	} else planet->true_anomaly += planet->angle_speed;
 
 	// normalize
 	if(planet->true_anomaly > 2 * M_PI)

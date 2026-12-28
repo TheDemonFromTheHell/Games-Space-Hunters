@@ -1,15 +1,9 @@
 #include "space/orbit.h"
 
 void orbit_constants_calc(Orbit* orbit, spaceweight_t m){
-	double a = cos(orbit->rising_node_longitude);
-	double b = sin(orbit->rising_node_longitude);
+	orbit->k = orbit->large_halfaxis * cos(orbit->perigee_argument);
 	
-	double c = cos(orbit->perigee_argument);
-	double d = sin(orbit->perigee_argument);
-	
-	orbit->k = orbit->large_halfaxis * (a * c - b * d);
-	
-	orbit->f = orbit->large_halfaxis * (b * c + a * d);
+	orbit->f = orbit->large_halfaxis * sin(orbit->perigee_argument);
 
 	double one_sub_exc_pow_2 = 1 - pow(orbit->excentrisity, 2);
 

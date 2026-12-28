@@ -15,7 +15,7 @@ int main(){
 	body.name = "STAR";
 
 
-	Orbit orbit; orbit.rising_node_longitude = 0;
+	Orbit orbit; orbit.direction = true;
 	orbit.perigee_argument = 0; orbit.large_halfaxis = 200;
 	orbit.excentrisity = 0.75; orbit.centrebody = &body;
 	

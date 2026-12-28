@@ -5,7 +5,7 @@
 #include "space_body.h"
 
 typedef struct{
-	double rising_node_longitude;
+	bool direction;
 	double perigee_argument;
 	spacemil_t large_halfaxis;
 	double excentrisity;
