@@ -3,11 +3,11 @@
 #include "tinydir.h"
 
 typedef struct{
-	char* file_name;
+	tinydir_file file;
 	Resourse* next;
 } Resourse;
 
-void resourse_add(Resourse* pointer, char* value);
+void resourse_add(Resourse* pointer, tinydir_file value);
 
 void resourse_delete_root(Resourse* pointer);
 

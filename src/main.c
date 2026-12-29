@@ -6,33 +6,32 @@
 #define WINDOW_WIDTH 1920
 #define WINDOW_HEIGHT 1080
 
-#define CLOCK_C CLOCKS_PER_SEC / 1000
+#define CLOCK_C (CLOCKS_PER_SEC / 1000)
 
 int main(){
 	Vector2d c = {500, 300};
 	SpaceBody body;
-	body.weight = 100000;
+	body.weight = 1000000;
 	body.coordinates = c;
 	body.angle = 0;
 	body.name = "STAR";
 
-
-	Orbit orbit; orbit.direction = true;
-	orbit.perigee_argument = 0; orbit.large_halfaxis = 200;
-	orbit.excentrisity = 0.75; orbit.centrebody = &body;
-	
 	SpaceBody planet_body; planet_body.weight = 50;
 	planet_body.name = "THE_BEST";
 
 	Planet planet; planet.body = planet_body;
 	planet.true_anomaly = 0;
-	
-	orbit_constants_calc(&orbit, planet.body.weight);
 
-	planet.orbit = orbit;
+	planet.orbit.direction = true;
+	
+	planet.orbit.perigee_argument = 0;
+	planet.orbit.large_halfaxis = 200;
+	planet.orbit.excentrisity = 0.75;
+	planet.orbit.centrebody = &body;
+	
+	orbit_constants_calc(&planet.orbit, planet.body.weight);
 
 	planet_coordinations_angle_update(&planet);
-
 
 	if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO)){
 		printf("Graphics or audio init error\n");
@@ -79,7 +78,7 @@ int main(){
 		0, 0,
 		20, 20
 	};
-	time_t t = clock();
+	clock_t t = clock();
 	while(run){
 		while(SDL_PollEvent(&event)){
 			if(event.type == SDL_QUIT) run = false;
@@ -92,8 +91,8 @@ int main(){
 
 		for(double t = 0; t < 2 * M_PI; t += ORBIT_STEP){
 			SDL_RenderDrawPoint(renderer,
-				1 * orbit_form_x(&orbit, t),
-				1 * orbit_form_y(&orbit, t)
+				1 * orbit_form_x(&planet.orbit, t),
+				1 * orbit_form_y(&planet.orbit, t)
 			);
 		}
 
@@ -103,7 +102,7 @@ int main(){
 		
 		SDL_SetRenderDrawColor(renderer, 25, 25, 128, 255);
 		
-		if(t * CLOCK_C != clock() * CLOCK_C){
+		if(t / CLOCK_C != clock() / CLOCK_C){
 			planet_coordinations_angle_update(&planet);
 			planet_true_anomaly_update(&planet);
 			t = clock();
@@ -116,7 +115,7 @@ int main(){
 
 		SDL_RenderPresent(renderer);
 		
-		//printf("%f", planet.true_anomaly);
+		//printf("%li", t / CLOCK_C);
 		//printf("\n");
 	}
 

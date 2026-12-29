@@ -2,7 +2,7 @@
 
 #include "filesystem/resourse_scan.h"
 
-void resourse_add(Resourse* pointer, char* value){
+void resourse_add(Resourse* pointer, tinydir_file value){
 	if(pointer == NULL){
 		pointer = (Resourse*)malloc(sizeof(Resourse));
 		pointer->file_name = value;
@@ -66,7 +66,7 @@ Scan scan_search(char* search_path){
 
 		
 		if (!file.is_dir){
-			resourse_add(scan.founded, file.name);
+			resourse_add(scan.founded, file);
 		}
 
 		tinydir_next(&dir);
