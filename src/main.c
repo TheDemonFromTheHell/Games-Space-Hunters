@@ -4,9 +4,6 @@
 #include "space/planet.h"
 #include "graphics/orbit_accelerator.h"
 
-#define WINDOW_WIDTH 1920
-#define WINDOW_HEIGHT 1080
-
 #define CLOCK_C (CLOCKS_PER_SEC / 1000)
 
 int main(){
@@ -43,6 +40,9 @@ int main(){
 		printf("Graphics or audio init error\n");
 		return 1;
 	}
+
+	int WINDOW_WIDTH = 1920;
+	int WINDOW_HEIGHT = 1080;
 	
 	SDL_Window* window = SDL_CreateWindow(
 		"Space-Huters",
@@ -50,14 +50,14 @@ int main(){
 		SDL_WINDOWPOS_CENTERED,
 		WINDOW_WIDTH,
 		WINDOW_HEIGHT,
-		SDL_WINDOW_SHOWN
+		SDL_WINDOW_SHOWN | SDL_WINDOW_FULLSCREEN
 	);
 
 	if(window == NULL){
 		printf("Window create error\n");
 		SDL_Quit();
 		return 1;
-	}
+	} SDL_GetWindowSize(window, &WINDOW_WIDTH, &WINDOW_HEIGHT);
 
 	SDL_Renderer* renderer = SDL_CreateRenderer(
 			window,
@@ -116,8 +116,8 @@ int main(){
 
 		SDL_RenderPresent(renderer);
 		
-		printf("%li", t);
-		printf("\n");
+		//printf("%li", t);
+		//printf("\n");
 	}
 
 	SDL_DestroyRenderer(renderer);
