@@ -47,13 +47,13 @@ Here's a couple of screenshots:
 
 # FAQ
 
-* Why it writed in C?
+* Why is it written in C?
 
 > Because ~~randomizer~~ [he](https://github.com/mkaj256) said to use this.
 
-* How it work?
+* How does it work?
 
-> Astrophisics calcutions, chemistry magic and pure ~~madness~~ **C**.
+> Astrophysics calcutions, chemistry magic and pure ~~madness~~ **C**.
 
 * Impossible!
 
