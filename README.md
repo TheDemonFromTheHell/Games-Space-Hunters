@@ -1,6 +1,6 @@
 # Games-Space-Hunters
 
-What is it? The 2d-game of space explore in pure **C**.
+What is it? The 2d-game of space exploration in pure **C**.
 
 Why? To automate _every rock_ in the verse!
 
@@ -10,8 +10,8 @@ For what? **Fun**!
 Hello, my little nice gamer! I see, you want to play the Space-Hunters?
 There are two ~~chairs~~ ways:
 
-- [Download release](https://github.com/TheDemonFromTheHell/Games-Space-Hunters/releases)
-- [Build from sourse](https://github.com/TheDemonFromTheHell/Games-Space-Hunters#just-follow-instructions)
+- [Download release](https://github.com/TheDemonFromTheHell/Games-Space-Hunters/releases)(please, wait: there is nothing now)
+- [Build from source](https://github.com/TheDemonFromTheHell/Games-Space-Hunters#just-follow-instructions)
 
 ### Just follow instructions:
 
@@ -49,11 +49,11 @@ Here's a couple of screenshots:
 
 * Why is it written in C?
 
-> Because ~~randomizer~~ [he](https://github.com/mkaj256) said to use this.
+> Because ~~randomizer~~ [he](https://github.com/mkaj256) said to use it.
 
 * How does it work?
 
-> Astrophysics calcutions, chemistry magic and pure ~~madness~~ **C**.
+> Astrophysics calculations, chemistry magic and pure ~~madness~~ **C**.
 
 * Impossible!
 
