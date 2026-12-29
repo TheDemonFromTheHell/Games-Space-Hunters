@@ -6,6 +6,8 @@
 #define WINDOW_WIDTH 1920
 #define WINDOW_HEIGHT 1080
 
+#define CLOCK_C CLOCKS_PER_SEC / 1000
+
 int main(){
 	Vector2d c = {500, 300};
 	SpaceBody body;
@@ -77,7 +79,7 @@ int main(){
 		0, 0,
 		20, 20
 	};
-	time_t t = clock(); //printf("%li", CLOCKS_PER_SEC);
+	time_t t = clock();
 	while(run){
 		while(SDL_PollEvent(&event)){
 			if(event.type == SDL_QUIT) run = false;
@@ -100,8 +102,8 @@ int main(){
 		SDL_RenderFillRect(renderer, &star_rect);
 		
 		SDL_SetRenderDrawColor(renderer, 25, 25, 128, 255);
-
-		if(t != clock()){
+		
+		if(t * CLOCK_C != clock() * CLOCK_C){
 			planet_coordinations_angle_update(&planet);
 			planet_true_anomaly_update(&planet);
 			t = clock();

@@ -16,7 +16,7 @@ void planet_true_anomaly_update(Planet* planet){
 		planet->orbit.angle_speed_c,
 		planet->orbit.excentrisity,
 		planet->true_anomaly
-	) / CLOCKS_PER_SEC;
+	) / 1000;
 }
 
 void planet_coordinations_update(Planet* planet, time_t t){

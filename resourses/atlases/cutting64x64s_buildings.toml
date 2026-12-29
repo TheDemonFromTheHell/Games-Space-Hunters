@@ -18,9 +18,10 @@
 [evaporator]
 	row = 2
 	collumn = 1
-
+[precipitant]
+	row = 3
+	collumn = 1
 # other
 [electrolyzer]
 	row = 0
 	collumn = 2
-
