@@ -2,6 +2,7 @@
 #include <SDL2/SDL_mixer.h>
 #include <stdio.h>
 #include "space/planet.h"
+#include "graphics/orbit_accelerator.h"
 
 #define WINDOW_WIDTH 1920
 #define WINDOW_HEIGHT 1080
@@ -30,6 +31,11 @@ int main(){
 	planet.orbit.centrebody = &body;
 	
 	orbit_constants_calc(&planet.orbit, planet.body.weight);
+
+	OrbitAccelerator orbitA;
+	orbit_accelerator_construct(&orbitA, &planet.orbit, ORBIT_STEP, 1);
+	
+	orbit_accelerator_update(&orbitA);
 
 	planet_coordinations_angle_update(&planet);
 
@@ -89,12 +95,7 @@ int main(){
 
 		SDL_SetRenderDrawColor(renderer, 128, 128, 128, 255);
 
-		for(double t = 0; t < 2 * M_PI; t += ORBIT_STEP){
-			SDL_RenderDrawPoint(renderer,
-				1 * orbit_form_x(&planet.orbit, t),
-				1 * orbit_form_y(&planet.orbit, t)
-			);
-		}
+		orbit_accelerator_draw(renderer, &orbitA);
 
 		SDL_SetRenderDrawColor(renderer, 128, 25, 25, 255);
 
@@ -115,8 +116,8 @@ int main(){
 
 		SDL_RenderPresent(renderer);
 		
-		//printf("%li", t / CLOCK_C);
-		//printf("\n");
+		printf("%li", t);
+		printf("\n");
 	}
 
 	SDL_DestroyRenderer(renderer);
