@@ -28,6 +28,7 @@ There are two ~~chairs~~ ways:
 git clone https://github.com/TheDemonFromTheHell/Games-Space-Hunters.git
 cd Games-Space-Hunters
 mkdir build
+# Now it’s time to pray...
 make -j$(nproc)
 ```
 
