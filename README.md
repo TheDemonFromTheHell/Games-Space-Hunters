@@ -20,11 +20,13 @@ There are two ~~chairs~~ ways:
  - make
  - git
 
-(and libs)
+2. Check that you have libraries:
+- SDL2
 
 2. Build:
 ```bash
 git clone https://github.com/TheDemonFromTheHell/Games-Space-Hunters.git
+cd Games-Space-Hunters
 mkdir build
 make -j$(nproc)
 ```
@@ -58,4 +60,4 @@ Here's a couple of screenshots:
 > No, I am Iron Banned...
 
 # Thanks
-[This](https://github.com/TheDemonFromTheHell/Games-Space-Hunters/blob/main/THANKS.md)
+Click [here](https://github.com/TheDemonFromTheHell/Games-Space-Hunters/blob/main/THANKS.md).
