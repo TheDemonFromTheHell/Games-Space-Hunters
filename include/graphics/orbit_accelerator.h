@@ -10,7 +10,7 @@ typedef struct{
 	int scale;
 } OrbitAccelerator;
 
-void orbit_accelerator_construct(OrbitAccelerator* accelerator, Orbit* orbit, double step, int scale);
+void orbit_accelerator_construct(OrbitAccelerator* accelerator, Orbit* orbit, int count, int scale);
 
 void orbit_accelerator_update(OrbitAccelerator* accelerator);
 

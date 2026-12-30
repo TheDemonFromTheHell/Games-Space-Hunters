@@ -30,7 +30,9 @@ int main(){
 	orbit_constants_calc(&planet.orbit, planet.body.weight);
 
 	OrbitAccelerator orbitA;
-	orbit_accelerator_construct(&orbitA, &planet.orbit, ORBIT_STEP, 1);
+	orbit_accelerator_construct(
+		&orbitA, &planet.orbit, (2 * M_PI) / ORBIT_STEP, 1
+	);
 	
 	orbit_accelerator_update(&orbitA);
 

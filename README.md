@@ -45,6 +45,9 @@ Here's a couple of screenshots:
 
 (we will add it later)
 
+## Video
+
+This is a [gameplay video](https://youtu.be/dQw4w9WgXcQ).
 
 # FAQ
 
@@ -55,6 +58,10 @@ Here's a couple of screenshots:
 * How does it work?
 
 > Astrophysics calculations, chemistry magic and pure ~~madness~~ **C**.
+
+* Are you use AI?
+
+> **NOT!**
 
 * Impossible!
 

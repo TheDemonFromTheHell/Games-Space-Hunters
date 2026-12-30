@@ -1,6 +1,7 @@
 #pragma once
 
 #include "resource.h"
+#include "stdbool.h"
 
 typedef struct{
 	char* search_path;

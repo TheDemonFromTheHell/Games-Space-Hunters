@@ -2,7 +2,4 @@
 
 #include <SDL2/SDL.h>
 
-typedef struct{
-	SDL_Rect rect;
-	
-} SingleSprite;
+typedef SDL_Rect Sprite;

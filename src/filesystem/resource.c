@@ -2,19 +2,24 @@
 
 #include "filesystem/resource.h"
 
+void resource_create_root(Resource** pointer, tinydir_file value){
+	if(pointer != NULL){
+		Resource* root = (Resource*)malloc(sizeof(Resource));
+		root->file = value;
+		root->next = NULL;
+		*pointer = &root;
+	} return;
+}
+
 void resource_add(Resource* pointer, tinydir_file value){
-	if(pointer == NULL){
-		pointer = (Resource*)malloc(sizeof(Resource));
-		pointer->file_name = value;
-		pointer->next = NULL;
-	} else{
+	if(pointer != NULL){
 		Resource* last = pointer;
 		while(last->next != NULL) last = last->next;
 
 		last->next = (Resource*)malloc(sizeof(Resource));
 		last->next->file_name = value;
 		last->next->next = NULL;
-	}
+	} return;
 }
 
 void resource_delete_root(Resource* pointer){

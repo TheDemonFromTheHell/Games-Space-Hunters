@@ -1,8 +1,8 @@
 #include "graphics/orbit_accelerator.h"
 
-void orbit_accelerator_construct(OrbitAccelerator* accelerator, Orbit* orbit, double step, int scale){
+void orbit_accelerator_construct(OrbitAccelerator* accelerator, Orbit* orbit, int count, int scale){
 	accelerator->orbit = orbit;
-	accelerator->count = (2 * M_PI) / step;
+	accelerator->count = count;
 	accelerator->scale = scale;
 	accelerator->points =
 		malloc(accelerator->count * sizeof(SDL_Point));

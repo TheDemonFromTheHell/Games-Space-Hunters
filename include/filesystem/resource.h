@@ -7,6 +7,8 @@ typedef struct{
 	Resource* next;
 } Resource;
 
+void resource_create_root(Resource** pointer, tinydir_file value);
+
 void resource_add(Resource* pointer, tinydir_file value);
 
 void resource_delete_root(Resource* pointer);
