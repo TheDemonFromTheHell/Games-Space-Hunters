@@ -116,7 +116,7 @@ AtlasAnimation atlas_animation_pars(Resource* atlas, Resource* cutting, SDL_Rend
 		} value = toml_int_in(current_key_table, "length");
 		if(value.ok){
 			result.animations[i].length = value.u.i;
-
+		}
 		result.animations[i].current_rect.h = h;
 		result.animations[i].current_rect.w = w;
 
