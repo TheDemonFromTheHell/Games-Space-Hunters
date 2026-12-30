@@ -19,11 +19,13 @@ typedef enum{
 typedef struct{
 	SDL_Texture* texture;
 	Sprite* sprites;
+	int count;
 } AtlasSingle;
 
 typedef struct{
 	SDL_Texture* texture;
 	Animation* animations;
+	int count;
 } AtlasAnimation
 
 AtlasType atlas_type_pars(Resource* resource);

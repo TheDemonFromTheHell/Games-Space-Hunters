@@ -51,7 +51,8 @@ AtlasSingle atlas_single_pars(Resource* atlas, Resource* cutting, SDL_Renderer* 
 	}
 
 	result.sprites = malloc(count * sizeof(Sprite));
-	
+	result.count = count;
+
 	for(int i = 0; i < count; i++){
 		toml_table_t* current_key_table =
 			toml_table_in(t_c, keys[i]->key);
@@ -82,7 +83,7 @@ AtlasAnimation atlas_animation_pars(Resource* atlas, Resource* cutting, SDL_Rend
 	SDL_DestroySurface(surface);
 
 	if(texture == NULL){
-		result.sprites = NULL; return result;
+		result.animations = NULL; return result;
 	}
 
 	FILE* cut = fopen(cutting->file.path, "r");
@@ -94,12 +95,13 @@ AtlasAnimation atlas_animation_pars(Resource* atlas, Resource* cutting, SDL_Rend
 	toml_table_t* t_c =
 		toml_parse_file(cut, error_buffer, sizeof(error_buffer));
 	if(!t_c){
-		result.sprites = NULL;
+		result.animations = NULL;
 		return result;
 	}
 
 	result.animations = malloc(count * sizeof(Animation));
-	
+	result.count = count;
+
 	for(int i = 0; i < count; i++){
 		toml_table_t* current_key_table =
 			toml_table_in(t_c, keys[i]->key);
