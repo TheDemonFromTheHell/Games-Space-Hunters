@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include "space/planet.h"
 #include "graphics/orbit_accelerator.h"
+#include "graphics/ui/progress_bar.h"
 
 #define CLOCK_C (CLOCKS_PER_SEC / 1000)
 
@@ -34,7 +35,6 @@ int main(){
 		&orbitA, &planet.orbit, (2 * M_PI) / ORBIT_STEP, 1
 	);
 	
-	orbit_accelerator_update(&orbitA);
 
 	planet_coordinations_angle_update(&planet);
 
@@ -42,6 +42,8 @@ int main(){
 		printf("Graphics or audio init error\n");
 		return 1;
 	}
+
+	IMG_Init(IMG_INIT_PNG);
 
 	int WINDOW_WIDTH = 1920;
 	int WINDOW_HEIGHT = 1080;
@@ -61,6 +63,11 @@ int main(){
 		return 1;
 	} SDL_GetWindowSize(window, &WINDOW_WIDTH, &WINDOW_HEIGHT);
 
+	body.coordinates.x = WINDOW_WIDTH / 2;
+	body.coordinates.y = WINDOW_HEIGHT / 2;
+
+	orbit_accelerator_update(&orbitA);
+	
 	SDL_Renderer* renderer = SDL_CreateRenderer(
 			window,
 			-1,
@@ -72,6 +79,10 @@ int main(){
 		SDL_Quit();
 		return 1;
 	}
+
+	ProgressBar bar; bar.colour = (Colour){0x77, 0x11, 0, 0xFF};
+	bar.rect = (SDL_Rect){WINDOW_WIDTH / 2 - 512, WINDOW_HEIGHT / 2 + 200, 1024, 64};
+	progress_bar_init(&bar, 600, "resources/atlases/progress_bar.png", renderer);
 
 	SDL_Event event;
 
@@ -108,6 +119,7 @@ int main(){
 		if(t / CLOCK_C != clock() / CLOCK_C){
 			planet_coordinations_angle_update(&planet);
 			planet_true_anomaly_update(&planet);
+			progress_bar_increment(&bar);
 			t = clock();
 		}
 
@@ -116,12 +128,15 @@ int main(){
 
 		SDL_RenderFillRect(renderer, &planet_rect);
 
+		progress_bar_draw(renderer, &bar);
+
 		SDL_RenderPresent(renderer);
 		
 		//printf("%li", t);
 		//printf("\n");
 	}
-
+	SDL_DestroyTexture(bar.texture);
+	IMG_Quit();
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 	SDL_Quit();

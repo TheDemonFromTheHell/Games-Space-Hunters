@@ -7,7 +7,7 @@ void resource_create_root(Resource** pointer, tinydir_file value){
 		Resource* root = (Resource*)malloc(sizeof(Resource));
 		root->file = value;
 		root->next = NULL;
-		*pointer = &root;
+		*pointer = root;
 	} return;
 }
 
@@ -22,13 +22,13 @@ void resource_add(Resource* pointer, tinydir_file value){
 	} return;
 }
 
-void resource_delete_root(Resource* pointer){
-	if(pointer != NULL){
-		if(pointer->next != NULL){
-			Resource* first = pointer->next;
-			free(pointer); pointer = first;
+void resource_delete_root(Resource** pointer){
+	if(*pointer != NULL){
+		if((*pointer)->next != NULL){
+			Resource* first = (*pointer)->next;
+			free(*pointer); *pointer = first;
 		} else
-		free(pointer); pointer = NULL;
+		free(*pointer); *pointer = NULL;
 	} return;
 }
 
