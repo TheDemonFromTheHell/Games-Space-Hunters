@@ -80,9 +80,9 @@ int main(){
 		return 1;
 	}
 
-	ProgressBar bar; bar.colour = (Colour){0x77, 0x11, 0, 0xFF};
-	bar.rect = (SDL_Rect){WINDOW_WIDTH / 2 - 512, WINDOW_HEIGHT / 2 + 200, 1024, 64};
-	progress_bar_init(&bar, 600, "resources/atlases/progress_bar.png", renderer);
+	ProgressBarCurtain bar; bar.colour = (SDL_Color){0x77, 0x11, 0, 0xFF};
+	bar.rect = (SDL_Rect){WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 + 200, 1024, 64};
+	progress_bar_curtain_init(&bar, 600, "resources/atlases/progress_bar.png", renderer);
 
 	SDL_Event event;
 
@@ -119,7 +119,7 @@ int main(){
 		if(t / CLOCK_C != clock() / CLOCK_C){
 			planet_coordinations_angle_update(&planet);
 			planet_true_anomaly_update(&planet);
-			progress_bar_increment(&bar);
+			progress_bar_curtain_increment(&bar);
 			t = clock();
 		}
 
@@ -128,13 +128,14 @@ int main(){
 
 		SDL_RenderFillRect(renderer, &planet_rect);
 
-		progress_bar_draw(renderer, &bar);
+		progress_bar_curtain_draw(renderer, &bar);
 
 		SDL_RenderPresent(renderer);
 		
 		//printf("%li", t);
 		//printf("\n");
 	}
+	free(orbitA.points);
 	SDL_DestroyTexture(bar.texture);
 	IMG_Quit();
 	SDL_DestroyRenderer(renderer);
