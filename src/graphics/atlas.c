@@ -65,7 +65,9 @@ AtlasSingle atlas_single_pars(Resource* atlas, Resource* cutting, SDL_Renderer* 
 		}
 
 		result.sprites[i].h = h; result.sprites[i].w = w;
-	} return result;
+	} free(t_c);
+
+	return result;
 }
 
 AtlasAnimation atlas_animation_pars(Resource* atlas, Resource* cutting, SDL_Renderer* renderer){
@@ -121,5 +123,7 @@ AtlasAnimation atlas_animation_pars(Resource* atlas, Resource* cutting, SDL_Rend
 		result.animations[i].current_rect.w = w;
 
 		result.animations[i].current_frame = 0;
-	} return result;
+	} free(t_c);
+
+	return result;
 }

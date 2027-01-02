@@ -1,5 +1,6 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_mixer.h>
+#include <SDL2/SDL_ttf.h>
 #include <stdio.h>
 #include "space/planet.h"
 #include "graphics/orbit_accelerator.h"
@@ -34,7 +35,6 @@ int main(){
 	orbit_accelerator_construct(
 		&orbitA, &planet.orbit, (2 * M_PI) / ORBIT_STEP, 1
 	);
-	
 
 	planet_coordinations_angle_update(&planet);
 
@@ -45,9 +45,11 @@ int main(){
 
 	IMG_Init(IMG_INIT_PNG);
 
+	TTF_Init();
+
 	int WINDOW_WIDTH = 1920;
 	int WINDOW_HEIGHT = 1080;
-	
+
 	SDL_Window* window = SDL_CreateWindow(
 		"Space-Huters",
 		SDL_WINDOWPOS_CENTERED,
@@ -80,11 +82,30 @@ int main(){
 		return 1;
 	}
 
-	ProgressBarCurtain bar; bar.colour = (SDL_Color){0x77, 0x11, 0, 0xFF};
-	bar.rect = (SDL_Rect){WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 + 200, 1024, 64};
-	progress_bar_curtain_init(&bar, 600, "resources/atlases/progress_bar.png", renderer);
+	SDL_Texture* intro;
+	SDL_Surface* surface = IMG_Load("resources/atlases/intro.png");
+	if(surface != NULL){
+		intro = SDL_CreateTextureFromSurface(renderer, surface);
+		free(surface);
+	} else return -1;
 
+	ProgressBarCurtain bar; bar.colour = (SDL_Color){0x77, 0x11, 0, 0xFF};
+	bar.rect = (SDL_Rect){WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 + 200, 1024, 32};
+	progress_bar_curtain_init(&bar, 600, "resources/atlases/progress_bar4.png", renderer);
+	if(bar.texture == NULL) return -1;
 	SDL_Event event;
+
+
+	TTF_Font* font = TTF_OpenFont("resources/font/Hooskai-Chamfered-Square-Regular.ttf", 42);
+	if(font == NULL) return -1;
+	SDL_Surface* text_s = TTF_RenderText_Blended(font, "Space-Hunters", bar.colour);
+	if(text_s == NULL) return -1;
+	SDL_Rect text_rect = (SDL_Rect){0, 0, text_s->w, text_s->h};
+
+	SDL_Texture* text = SDL_CreateTextureFromSurface(renderer, text_s);
+	if(text == NULL) return -1;
+
+	free(text_s);
 
 	bool run = true;
 
@@ -106,11 +127,13 @@ int main(){
 		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
 		SDL_RenderClear(renderer);
 
+		//SDL_RenderCopy(renderer, intro, NULL, NULL);
+
 		SDL_SetRenderDrawColor(renderer, 128, 128, 128, 255);
 
 		orbit_accelerator_draw(renderer, &orbitA);
 
-		SDL_SetRenderDrawColor(renderer, 128, 25, 25, 255);
+		SDL_SetRenderDrawColor(renderer, 0x58, 0x2C, 0x0E, 0xFF);
 
 		SDL_RenderFillRect(renderer, &star_rect);
 		
@@ -122,7 +145,7 @@ int main(){
 			progress_bar_curtain_increment(&bar);
 			t = clock();
 		}
-
+		SDL_RenderCopy(renderer, text, NULL, &text_rect);
 		planet_rect.x = planet.body.coordinates.x - 10;
 		planet_rect.y = planet.body.coordinates.y - 10;
 
@@ -135,8 +158,11 @@ int main(){
 		//printf("%li", t);
 		//printf("\n");
 	}
+	SDL_DestroyTexture(text);
 	free(orbitA.points);
 	SDL_DestroyTexture(bar.texture);
+	TTF_CloseFont(font);
+	TTF_Quit();
 	IMG_Quit();
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);

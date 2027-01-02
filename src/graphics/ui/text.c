@@ -2,7 +2,7 @@
 
 void text_update(Text* text, SDL_Renderer* renderer){
 	SDL_Surface* surface =
-		TTF_RenderText_Solid(text->font, text->text, text->colour);
+		TTF_RenderText_Blended(text->font, text->text, text->colour);
 	if(surface != NULL){
 		SDL_DestroyTexture(text->texture);
 		text->texture = SDL_CreateTextureFromSurface(renderer, surface);
